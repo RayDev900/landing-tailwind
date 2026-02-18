@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./src/output.css">
+    <title>Document</title>
+</head>
+<body>
+<header class="fixed top-0 w-full z-50 bg-black/50 backdrop-blur">
+    <div class="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
+
+        <h2 class="text-3xl text-white font-bold">Logo</h2>
+
+        <!-- Nav desktop -->
+        <nav class="hidden md:block">
+            <ul class="flex gap-6 text-white">
+                <li><a href="#nosotros" class="hover:text-blue-400 transition">Sobre nosotros</a></li>
+                <li><a href="#equipo" class="hover:text-blue-400 transition">Equipo</a></li>
+                <li><a href="#servicios" class="hover:text-blue-400 transition">Servicios</a></li>
+                <li><a href="#contacto" class="hover:text-blue-400 transition">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <!-- Botón desktop -->
+        <button class="hidden md:block text-white border-2 border-blue-600 px-6 py-2 rounded-xl hover:bg-blue-600 transition">
+            Iniciar sesión
+        </button>
+
+        <!-- Botón móvil -->
+        <button id="menu-btn" class="md:hidden text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+
+    </div>
+
+    <!-- Menú móvil -->
+    <div id="mobile-menu"class="absolute top-full left-0 w-full bg-[#1E293B]/95 backdrop-blur
+                opacity-0 pointer-events-none transition-all duration-300">
+
+        <nav class="py-8">
+            <ul class="flex flex-col items-center gap-6 text-white">
+                <li><a href="#nosotros" class="hover:text-blue-400 transition">Sobre nosotros</a></li>
+                <li><a href="#equipo" class="hover:text-blue-400 transition">Equipo</a></li>
+                <li><a href="#servicios" class="hover:text-blue-400 transition">Servicios</a></li>
+                <li><a href="#contacto" class="hover:text-blue-400 transition">Contacto</a></li>
+                <li>
+                    <button class="mt-4 border-2 border-blue-600 px-6 py-2 rounded-xl hover:bg-blue-600 transition">
+                        Iniciar sesión
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+
+<section class="relative">
+    <img src="./img-clinica/recepcion.jpg" alt="" class="h-screen w-full object-cover">
+    <div name="overlay" class="bg-black/45 h-screen w-full absolute top-0 z-20"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 
+            text-white max-w-xl text-center px-4 z-30">
+        <h1 class="text-[32px]">Cuidamos de ti, desde el primer momento.</h1>
+        <p>En nuestra clínica, tu salud y bienestar son nuestra prioridad.  Ofrecemos atención médicaintegral y personalizada para toda la familia,con un equipo de profesionales dedicados abrindarte el mejor cuidado posible.</p>
+        <button class="text-white p-4 bg-blue-500 rounded-[30px] px-10 my-4 transition-colorsduration-300 hover:bg-blue-700">Contáctanos</button>
+    </div>
+</section>
+
+<section class="bg-[#F4F7FB] py-16" id="nosotros"> >
+    <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-10">Sobre nosotros</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <img src="./img-clinica/clinica-tumama.png" alt="Imagen sobre nosotros" class="h-full">
+                </div>
+                <div>
+                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Harum error officia minus eligendi fuga enim fugiat sequi hic, impedit aspernatur dignissimos magni eaque omnis perspiciatis, laboriosam odio dolorem! Culpa, eligendi.</p>
+                <div class="grid grid-cols-2 grid-rows-2 gap-2">
+                    <div class="col-span-2 bg-blue-500 rounded-3xl overflow-hidden text-white p-6 my-6">
+                        <h3 class="text-2xl font-bold">Compromiso con tu bienestar</h3>
+                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Molestiae idnobis optio, cum vitae cumque perspiciatis eius illo sint eum laboriosamlibero ab odit, molestias earum. </p>
+                    </div>
+                    <div class="bg-[#1E293B] rounded-3xl overflow-hidden text-white p-3 my-3">
+                        <h3 class="text-2xl font-bold">Profesionales capacitados</h3>
+                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Molestiae idnobis optio, cum vitae cumque perspiciatis eius illo sint eum laboriosamlibero ab odit, molestias earum. </p>
+                    </div>
+                    <div class="bg-[#1E293B] rounded-3xl overflow-hidden text-white p-3 my-3">
+                        <h3 class="text-2xl font-bold">Tecnología y confort</h3>
+                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Molestiae idnobis optio, cum vitae cumque perspiciatis eius illo sint eum laboriosamlibero ab odit, molestias earum. </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-slate-700 py-16" id="equipo">
+    <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl items-center text-white text-center font-semibold px-6">Nuestros medicos destacados</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 justify-items-center">
+
+            <!-- Card 1 -->
+            <article class="bg-[#1E293B] text-white rounded-xl overflow-hidden shadow-xl 
+                        w-full max-w-[330px] transform transition duration-300 hover:scale-105">
+                <figure class="h-60 w-full overflow-hidden">
+                    <img src="./img-clinica/portrait-professional-medical-worker-posing-picture-with-arms-folded.jpg" 
+                        alt="Foto del doctor" 
+                        class="w-full h-full object-cover object-top">
+                </figure>
+
+                <div class="p-5 space-y-1">
+                    <h3 class="text-lg font-semibold">Doc. Emanuel Hernadez Cruz</h3>
+                    <p class="text-sm opacity-80">Médico general</p>
+                    <ul class="mt-2 space-y-1 text-sm opacity-90">
+                        <li>+12 años de experiencia</li>
+                        <li>Seguimiento médico</li>
+                        <li>Consulta segura</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="bg-[#1E293B] text-white rounded-xl overflow-hidden shadow-xl 
+                        w-full max-w-[330px] transform transition duration-300 hover:scale-105">
+                <figure class="h-60 w-full overflow-hidden">
+                    <img src="./img-clinica/front-view-smiley-male-doctor.jpg" 
+                        alt="Foto del doctor" 
+                        class="w-full h-full object-cover object-top">
+                </figure>
+
+                <div class="p-5 space-y-1">
+                    <h3 class="text-lg font-semibold">Dr. Mateo Rivas Calderón</h3>
+                    <p class="text-sm opacity-80">Médico general</p>
+                    <ul class="mt-2 space-y-1 text-sm opacity-90">
+                        <li>+6 años de experiencia</li>
+                        <li>Seguimiento médico</li>
+                        <li>Consulta segura</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="bg-[#1E293B] text-white rounded-xl overflow-hidden shadow-xl 
+                        w-full max-w-[330px] transform transition duration-300 hover:scale-105">
+                <figure class="h-60 w-full overflow-hidden">
+                    <img src="./img-clinica/beautiful-young-female-doctor-looking-camera-office.jpg" 
+                        alt="Foto del doctor" 
+                        class="w-full h-full object-cover object-top">
+                </figure>
+
+                <div class="p-5 space-y-1">
+                    <h3 class="text-lg font-semibold">Dra. Paula Domínguez Vera</h3>
+                    <p class="text-sm opacity-80">Médico general</p>
+                    <ul class="mt-2 space-y-1 text-sm opacity-90">
+                        <li>+7 años de experiencia</li>
+                        <li>Seguimiento médico</li>
+                        <li>Consulta segura</li>
+                    </ul>
+                </div>
+            </article>
+            <article class="bg-[#1E293B] text-white rounded-xl overflow-hidden shadow-xl 
+                        w-full max-w-[330px] transform transition duration-300 hover:scale-105">
+                <figure class="h-60 w-full overflow-hidden">
+                    <img src="./img-clinica/healthcare-workers-preventing-virus-quarantine-campaign-concept-cheerful-friendly-asian-female-physician-doctor-with-clipboard-daily-checkup-standing-white-background.jpg" 
+                        alt="Foto del doctor" 
+                        class="w-full h-full object-cover object-top">
+                </figure>
+
+                <div class="p-5 space-y-1">
+                    <h3 class="text-lg font-semibold">Dra. Sofía Alvarado Torres</h3>
+                    <p class="text-sm opacity-80">Médico general</p>
+                    <ul class="mt-2 space-y-1 text-sm opacity-90">
+                        <li>+4 años de experiencia</li>
+                        <li>Seguimiento médico</li>
+                        <li>Consulta segura</li>
+                    </ul>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="servicios">
+    <div class="max-w-6xl mx-auto px-6 py-16">
+        <h2 class="text-4xl font-bold text-center mb-10">Nuestros Servicios</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <!-- Card 1 -->
+            <div class="group bg-[#1E293B] p-6 rounded-lg shadow-lg text-left relative overflow-hidden
+            transition-transform duration-300 hover:-translate-y-1">
+                <h3 class="text-2xl font-semibold mb-3 text-white">Consulta General</h3>
+                <p class="text-white mb-10">
+                    Atención médica integral para toda la familia, con diagnósticos precisos y tratamientos personalizados.
+                </p>
+                <img src="./svg/general.svg" alt="Medicina general"
+                    class="absolute bottom-4 right-4  w-20 h-20  opacity-40
+                            filter invert brightness-0
+                            transform transition-transform duration-300 ease-out
+                            group-hover:-rotate-22">
+            </div>
+
+            <!-- Card 2 -->
+            <div class="group bg-[#1E293B] p-6 rounded-lg shadow-lg text-left relative overflow-hidden
+            transition-transform duration-300 hover:-translate-y-1">
+                <h3 class="text-2xl font-semibold mb-3 text-white">Pediatría</h3>
+                <p class="text-white mb-10">
+                    Cuidado especializado para niños y adolescentes, asegurando su crecimiento y desarrollo saludable.
+                </p>
+                <img src="./svg/pediatria.svg" alt="Pediatría"
+                    class="absolute bottom-4 right-4  w-20 h-20  opacity-40
+                            filter invert brightness-0
+                            transform transition-transform duration-300 ease-out
+                            group-hover:-rotate-22">
+            </div>
+
+            <!-- Card 3 -->
+            <div class="group bg-[#1E293B] p-6 rounded-lg shadow-lg text-left relative overflow-hidden
+            transition-transform duration-300 hover:-translate-y-1">
+                <h3 class="text-2xl font-semibold mb-3 text-white">Cardiología</h3>
+                <p class="text-white mb-10">
+                    Diagnóstico y seguimiento de la salud cardiovascular con tecnología y atención especializada.
+                </p>
+                <img src="./svg/cardiologia.svg" alt="Cardiología"
+                    class="absolute bottom-4 right-4  w-20 h-20  opacity-40
+                            filter invert brightness-0
+                            transform transition-transform duration-300 ease-out
+                            group-hover:-rotate-22">
+            </div>
+
+            <!-- Card 4 -->
+            <div class="group bg-[#1E293B] p-6 rounded-lg shadow-lg text-left relative overflow-hidden
+            transition-transform duration-300 hover:-translate-y-1">
+                <h3 class="text-2xl font-semibold mb-3 text-white">Neurología</h3>
+                <p class="text-white mb-10">
+                    Evaluación y tratamiento de trastornos del sistema nervioso con enfoque clínico integral.
+                </p>
+                <img src="./svg/neurologia.svg" alt="Neurología"
+                    class="absolute bottom-4 right-4  w-20 h-20  opacity-40
+                            filter invert brightness-0
+                            transform transition-transform duration-300 ease-out
+                            group-hover:-rotate-22">
+            </div>
+
+            <!-- Card 5 -->
+            <div class="group bg-[#1E293B] p-6 rounded-lg shadow-lg text-left relative overflow-hidden
+            transition-transform duration-300 hover:-translate-y-1">
+                <h3 class="text-2xl font-semibold mb-3 text-white">Oftalmología</h3>
+                <p class="text-white mb-10">
+                    Diagnóstico y cuidado de la salud visual para todas las edades.
+                </p>
+                <img src="./svg/oftalmologos.svg" alt="Oftalmología"
+                    class="absolute bottom-4 right-4  w-20 h-20  opacity-40
+                            filter invert brightness-0
+                            transform transition-transform duration-300 ease-out
+                            group-hover:-rotate-22">
+            </div>
+
+            <!-- Card 6 -->
+            <div class="group bg-[#1E293B] p-6 rounded-lg shadow-lg text-left relative overflow-hidden
+            transition-transform duration-300 hover:-translate-y-1">
+                <h3 class="text-2xl font-semibold mb-3 text-white">Bioanálisis</h3>
+                <p class="text-white mb-10">
+                    Exámenes clínicos y de laboratorio para apoyar diagnósticos médicos precisos.
+                </p>
+                <img src="./svg/bioanalizis.svg" alt="Bioanálisis"
+                    class="absolute bottom-4 right-4 w-20 h-20 opacity-40
+                            filter invert brightness-0
+                            transform transition-transform duration-300 ease-out
+                            group-hover:-rotate-22">
+            </div>
+        </div text-white>
+    </div>
+</section>
+
+<section class="bg-slate-100 py-16" id="contacto">
+    <div class="max-w-3xl mx-auto px-6">
+
+        <h2 class="text-4xl font-bold text-center mb-10">
+            Contáctanos
+        </h2>
+
+        <form class="bg-white rounded-xl shadow-lg p-8 space-y-6">
+
+            <!-- Email -->
+            <div>
+                <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Correo electrónico
+                </label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email"
+                    placeholder="tucorreo@gmail.com"
+                    required
+                    class="w-full px-4 py-3 rounded-lg border border-gray-300
+                        focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+            </div>
+
+            <!-- Mensaje -->
+            <div>
+                <label for="mensaje" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Mensaje
+                </label>
+                <textarea 
+                    id="mensaje" 
+                    name="mensaje"
+                    rows="5"
+                    placeholder="Escribe tu mensaje aquí..."
+                    required
+                    class="w-full px-4 py-3 rounded-lg border border-gray-300
+                        focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                ></textarea>
+            </div>
+
+            <!-- Botón -->
+            <div class="text-center">
+                <button 
+                    type="submit"
+                    class="bg-blue-600 text-white font-semibold px-8 py-3 rounded-lg
+                        transition-colors duration-300 hover:bg-blue-700"
+                >
+                    Enviar mensaje
+                </button>
+            </div>
+
+        </form>
+    </div>
+</section>
+
+<section id="horarios" class="bg-slate-100 py-16">
+    <div class="max-w-6xl mx-auto px-6">
+
+        <h2 class="text-4xl font-bold text-center mb-12">
+            Horarios y Ubicación
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+
+            <!-- Horarios -->
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h3 class="text-2xl font-semibold mb-6">
+                    Horarios de Atención
+                </h3>
+
+                <ul class="space-y-4 text-gray-700">
+                    <li class="flex justify-between border-b pb-2">
+                        <span>Lunes - Viernes</span>
+                        <span class="font-semibold">8:00 am – 6:00 pm</span>
+                    </li>
+                    <li class="flex justify-between border-b pb-2">
+                        <span>Sábado</span>
+                        <span class="font-semibold">9:00 am – 2:00 pm</span>
+                    </li>
+                    <li class="flex justify-between">
+                        <span>Domingo</span>
+                        <span class="font-semibold text-red-500">Cerrado</span>
+                    </li>
+                </ul>
+
+                <p class="mt-6 text-sm text-gray-500">
+                    Atención con cita previa o consulta directa según disponibilidad.
+                </p>
+            </div>
+
+            <!-- Mapa -->
+            <div class="w-full h-[350px] rounded-xl overflow-hidden shadow-lg">
+                <iframe 
+                    class="w-full h-full border-0"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.6469652586946!2d-99.133208!3d19.432608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff4f7b6b9d5f%3A0x8c4e3f0a8b6f0b0b!2sCiudad%20de%20M%C3%A9xico!5e0!3m2!1ses!2smx!4v0000000000000">
+                </iframe>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer class="bg-[#1E293B] text-gray-300">
+    <div class="max-w-6xl mx-auto px-6 py-14">
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+
+            <!-- Información de la clínica -->
+            <div>
+                <h3 class="text-2xl font-bold text-white mb-4">
+                    Clínica Salud Integral
+                </h3>
+                <p class="text-sm leading-relaxed">
+                    Brindamos atención médica profesional con enfoque humano, prevención
+                    y cuidado integral para toda la familia.
+                </p>
+            </div>
+
+            <!-- Enlaces -->
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-4">
+                    Enlaces rápidos
+                </h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#servicios" class="hover:text-white transition-colors">Servicios</a></li>
+                    <li><a href="#doctores" class="hover:text-white transition-colors">Doctores</a></li>
+                    <li><a href="#horarios" class="hover:text-white transition-colors">Horarios</a></li>
+                    <li><a href="#contacto" class="hover:text-white transition-colors">Contacto</a></li>
+                </ul>
+            </div>
+
+            <!-- Contacto -->
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-4">
+                    Contacto
+                </h4>
+                <ul class="space-y-3 text-sm">
+                    <li>📍 Av. Salud 123, Ciudad</li>
+                    <li>📞 +52 55 1234 5678</li>
+                    <li>✉️ contacto@clinicasalud.com</li>
+                    <li>🕒 Lun - Vie: 8:00 – 18:00</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="border-t border-slate-600 mt-12 pt-6 text-center text-sm text-gray-400">
+            © 2025 Clínica Salud Integral. Todos los derechos reservados.
+        </div>
+
+    </div>
+</footer>
+<script src="./src/js/main.js"></script>
+</body>
+</html>
