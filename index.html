@@ -1,397 +1,848 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./src/output.css">
-    <title>Document</title>
+    <meta name="description" content="Clínica Salud Integral: atención médica integral y personalizada para toda la familia. Agenda tu cita en línea.">
+    <title>Clínica Salud Integral | Tu salud, en buenas manos</title>
+
+    <link rel="preload" as="font" type="font/woff2" href="./fonts/bricolage-grotesque-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./fonts/dm-sans-latin.woff2" crossorigin>
+    <link rel="preload" as="image" href="./img-clinica/opt/doctora-paula.webp" fetchpriority="high">
+
+    <link rel="stylesheet" href="./src/output.css" fetchpriority="high">
 </head>
-<body>
-<header class="fixed top-0 w-full z-50 bg-black/50 backdrop-blur">
-    <div class="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
+<body class="font-body">
 
-        <h2 class="text-3xl text-white font-bold">Logo</h2>
+<!-- ===================== HEADER ===================== -->
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink/95 transition-all duration-300">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
 
-        <nav class="hidden md:block">
-            <ul class="flex gap-6 text-white">
-                <li><a href="#nosotros" class="hover:text-blue-400 transition">Sobre nosotros</a></li>
-                <li><a href="#equipo" class="hover:text-blue-400 transition">Equipo</a></li>
-                <li><a href="#servicios" class="hover:text-blue-400 transition">Servicios</a></li>
-                <li><a href="#contacto" class="hover:text-blue-400 transition">Contacto</a></li>
-            </ul>
+        <a href="#inicio" class="flex items-center gap-3 text-white" aria-label="Clínica Salud Integral — Inicio">
+            <span class="grid size-10 place-items-center rounded-xl bg-coral shadow-lg shadow-coral/30">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" class="size-6 text-white">
+                    <path d="M12 4v16M4 12h16"/>
+                </svg>
+            </span>
+            <span class="leading-tight">
+                <span class="block font-display text-lg font-extrabold tracking-tight">salud<span class="text-coral">+</span>integral</span>
+                <span class="block text-[10px] font-medium uppercase tracking-[0.2em] text-slate-300">Clínica médica</span>
+            </span>
+        </a>
+
+        <nav class="hidden items-center gap-1 lg:flex" aria-label="Navegación principal">
+            <a href="#nosotros" class="nav-link nav-item">Nosotros</a>
+            <a href="#equipo" class="nav-link nav-item">Equipo</a>
+            <a href="#servicios" class="nav-link nav-item">Servicios</a>
+            <a href="#contacto" class="nav-link nav-item">Contacto</a>
+            <a href="#horarios" class="nav-link nav-item">Horarios</a>
         </nav>
-        <button class="hidden md:block text-white border-2 border-blue-600 px-6 py-2 rounded-xl hover:bg-blue-600 transition">
-            Iniciar sesión
-        </button>
 
-        <button id="menu-btn" class="md:hidden text-white">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none"
-                viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-        </button>
-
+        <div class="flex items-center gap-3">
+            <a href="#contacto" class="hidden rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition duration-300 hover:-translate-y-0.5 hover:bg-blue-700 sm:inline-flex">
+                Agendar cita
+            </a>
+            <button id="menu-btn" class="grid size-10 place-items-center rounded-xl border border-white/20 text-white transition hover:bg-white/10 lg:hidden" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+                <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="size-6">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+                <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="hidden size-6">
+                    <path d="M6 6l12 12M18 6L6 18"/>
+                </svg>
+            </button>
+        </div>
     </div>
 
-    <div id="mobile-menu"class="absolute top-full left-0 w-full bg-[#1E293B]/95 backdrop-blur
-                opacity-0 pointer-events-none transition-all duration-300">
-
-        <nav class="py-8">
-            <ul class="flex flex-col items-center gap-6 text-white">
-                <li><a href="#nosotros" class="hover:text-blue-400 transition">Sobre nosotros</a></li>
-                <li><a href="#equipo" class="hover:text-blue-400 transition">Equipo</a></li>
-                <li><a href="#servicios" class="hover:text-blue-400 transition">Servicios</a></li>
-                <li><a href="#contacto" class="hover:text-blue-400 transition">Contacto</a></li>
-                <li>
-                    <button class="mt-4 border-2 border-blue-600 px-6 py-2 rounded-xl hover:bg-blue-600 transition">
-                        Iniciar sesión
-                    </button>
-                </li>
-            </ul>
+    <div id="mobile-menu" class="absolute inset-x-0 top-full -translate-y-2 border-t border-white/10 bg-ink opacity-0 pointer-events-none shadow-xl transition-all duration-300 lg:hidden">
+        <nav class="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-5" aria-label="Navegación móvil">
+            <a href="#nosotros" class="rounded-xl px-4 py-3 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">Nosotros</a>
+            <a href="#equipo" class="rounded-xl px-4 py-3 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">Equipo</a>
+            <a href="#servicios" class="rounded-xl px-4 py-3 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">Servicios</a>
+            <a href="#contacto" class="rounded-xl px-4 py-3 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">Contacto</a>
+            <a href="#horarios" class="rounded-xl px-4 py-3 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">Horarios</a>
+            <a href="#contacto" class="mt-3 inline-flex items-center justify-center rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white">Agendar cita</a>
         </nav>
     </div>
 </header>
 
+<!-- ===================== HERO ===================== -->
+<section id="inicio" class="relative overflow-hidden bg-ink pb-24 pt-32 text-white lg:pb-28 lg:pt-40">
+    <!-- Patrón de puntos + resplandores -->
+    <div class="dot-grid pointer-events-none absolute inset-0"></div>
+    <div class="pointer-events-none absolute -left-40 -top-40 size-[560px] rounded-full bg-brand/25 blur-[110px]"></div>
+    <div class="pointer-events-none absolute -right-52 bottom-0 size-[420px] rounded-full bg-coral/15 blur-[110px]"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink/80 to-transparent"></div>
 
-<section class="relative">
-    <img src="./img-clinica/recepcion.jpg" alt="" class="h-screen w-full object-cover">
-    <div name="overlay" class="bg-black/45 h-screen w-full absolute top-0 z-20"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 
-            text-white max-w-xl text-center px-4 z-30">
-        <h1 class="text-[32px]">Cuidamos de ti, desde el primer momento.</h1>
-        <p>En nuestra clínica, tu salud y bienestar son nuestra prioridad.  Ofrecemos atención médicaintegral y personalizada para toda la familia,con un equipo de profesionales dedicados abrindarte el mejor cuidado posible.</p>
-        <button class="text-white p-4 bg-blue-500 rounded-[30px] px-10 my-4 transition-colorsduration-300 hover:bg-blue-700">Contáctanos</button>
-    </div>
-</section>
+    <div class="relative mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-2 lg:gap-10">
+        <!-- Texto -->
+        <div class="relative z-10">
+            <span class="hero-in inline-flex items-center gap-2 rounded-full border border-coral/30 bg-coral/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-coral" style="--d:.05s">
+                <span class="size-2 rounded-full bg-coral"></span>
+                Clínica Salud Integral
+            </span>
 
-<section class="bg-[#F4F7FB] py-16" id="nosotros"> >
-    <div class="max-w-6xl mx-auto px-6">
-        <h2 class="text-4xl font-bold text-center mb-10">Sobre nosotros</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <h1 class="hero-in mt-6 font-display text-5xl font-extrabold leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-[4.1rem]" style="--d:.13s">
+                Cuidamos de ti,<br>
+                <span class="relative inline-block">desde el primer día
+                    <span class="absolute -right-10 -top-3 grid size-9 -rotate-12 place-items-center rounded-xl bg-coral text-white shadow-lg shadow-coral/40">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" class="size-5"><path d="M12 5v14M5 12h14"/></svg>
+                    </span>
+                </span>
+            </h1>
+
+            <p class="hero-in mt-6 max-w-lg text-base leading-relaxed text-slate-300" style="--d:.22s">
+                Atención médica personalizada para ti y tu familia, con profesionales comprometidos
+                y tecnología al servicio de tu bienestar. Tu tranquilidad empieza aquí.
+            </p>
+
+            <div class="hero-in mt-9 flex flex-wrap items-center gap-5" style="--d:.31s">
+                <a href="#contacto" class="btn-blue">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="size-4">
+                        <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>
+                    </svg>
+                    Agendar cita
+                </a>
+                <a href="#servicios" class="group inline-flex items-center gap-3 text-sm font-bold text-white">
+                    <span class="grid size-11 place-items-center rounded-full border border-white/25 bg-white/10 text-white transition duration-300 group-hover:scale-110 group-hover:border-coral group-hover:bg-coral">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="ml-0.5 size-4"><path d="M8 5v14l11-7z"/></svg>
+                    </span>
+                    Ver servicios
+                </a>
+            </div>
+
+            <div class="hero-in mt-11 flex flex-wrap gap-x-10 gap-y-5 border-t border-white/10 pt-8" style="--d:.4s">
                 <div>
-                    <img src="./img-clinica/clinica-tumama.png" alt="Imagen sobre nosotros" class="h-full">
+                    <p class="font-display text-3xl font-extrabold text-white"><span data-count="12" data-suffix="K+">12K+</span></p>
+                    <p class="text-xs text-slate-400">Pacientes atendidos</p>
                 </div>
                 <div>
-                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Harum error officia minus eligendi fuga enim fugiat sequi hic, impedit aspernatur dignissimos magni eaque omnis perspiciatis, laboriosam odio dolorem! Culpa, eligendi.</p>
-                <div class="grid grid-cols-2 grid-rows-2 gap-2">
-                    <div class="col-span-2 bg-blue-500 rounded-3xl overflow-hidden text-white p-6 my-6">
-                        <h3 class="text-2xl font-bold">Compromiso con tu bienestar</h3>
-                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Molestiae idnobis optio, cum vitae cumque perspiciatis eius illo sint eum laboriosamlibero ab odit, molestias earum. </p>
+                    <p class="font-display text-3xl font-extrabold text-white"><span data-count="4.9" data-decimals="1" data-suffix="/5">4.9/5</span></p>
+                    <p class="text-xs text-slate-400">Calificación promedio</p>
+                </div>
+                <div>
+                    <p class="font-display text-3xl font-extrabold text-white"><span data-count="15" data-suffix="+">15+</span></p>
+                    <p class="text-xs text-slate-400">Años de experiencia</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visual + tarjetas flotantes -->
+        <div class="relative mx-auto w-full max-w-[520px]">
+            <div class="blob-float pointer-events-none absolute left-1/2 top-[8%] size-[400px] rounded-full bg-coral sm:size-[460px]"></div>
+            <div class="pointer-events-none absolute left-1/2 top-[4%] size-[440px] -translate-x-1/2 rounded-full border border-white/15 sm:size-[500px]"></div>
+
+            <img src="./img-clinica/opt/doctora-paula.webp"
+                 alt="Doctora del equipo de Clínica Salud Integral"
+                 width="900" height="1350" fetchpriority="high" decoding="async"
+                 class="hero-in relative mx-auto aspect-square w-[82%] rounded-full border-[10px] border-white object-cover object-top shadow-2xl shadow-black/40"
+                 style="--d:.2s">
+
+            <!-- Médicos certificados -->
+            <div class="hero-in absolute -right-2 top-8 hidden items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl shadow-ink/10 sm:flex" style="--d:.5s">
+                <span class="grid size-10 place-items-center rounded-xl bg-brand/10 text-brand">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <span>
+                    <span class="block font-display text-sm font-extrabold text-ink">Médicos certificados</span>
+                    <span class="block text-[11px] text-slate-500">Atención de confianza</span>
+                </span>
+                <span class="absolute -right-3 -top-3 grid size-7 place-items-center rounded-full bg-amber-400 text-xs text-white shadow-md">★</span>
+            </div>
+
+            <!-- Testimonio -->
+            <div class="hero-in absolute right-0 top-[48%] hidden w-60 rotate-2 rounded-2xl bg-white p-4 shadow-xl shadow-ink/10 md:block" style="--d:.6s">
+                <div class="flex items-center gap-3">
+                    <img src="./img-clinica/opt/doctor-mateo.webp" alt="" width="760" height="1140" decoding="async" class="size-10 rounded-full object-cover object-top">
+                    <div>
+                        <p class="text-xs font-bold text-ink">María G.</p>
+                        <p class="text-[10px] text-slate-400">Paciente</p>
                     </div>
-                    <div class="bg-[#1E293B] rounded-3xl overflow-hidden text-white p-3 my-3">
-                        <h3 class="text-2xl font-bold">Profesionales capacitados</h3>
-                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Molestiae idnobis optio, cum vitae cumque perspiciatis eius illo sint eum laboriosamlibero ab odit, molestias earum. </p>
+                    <span class="ml-auto text-[11px] text-amber-400">★★★★★</span>
+                </div>
+                <p class="mt-3 text-[11px] leading-relaxed text-slate-600">"El mejor cuidado que he recibido. Siempre me siento escuchada."</p>
+            </div>
+
+            <!-- Especialidad activa -->
+            <div id="hero-caption" data-swapping="false"
+                 class="absolute -bottom-4 left-0 hidden w-64 rounded-2xl bg-white p-4 shadow-xl shadow-ink/10 transition duration-300 data-[swapping=true]:opacity-0 sm:block">
+                <div class="flex items-center gap-3">
+                    <div class="grid size-12 shrink-0 place-items-center rounded-xl bg-rose-50 p-2.5">
+                        <img id="hero-icon" src="./svg/general.svg" alt="" data-swapping="false"
+                             class="size-full object-contain transition duration-300 data-[swapping=true]:scale-90 data-[swapping=true]:opacity-0">
                     </div>
-                    <div class="bg-[#1E293B] rounded-3xl overflow-hidden text-white p-3 my-3">
-                        <h3 class="text-2xl font-bold">Tecnología y confort</h3>
-                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Molestiae idnobis optio, cum vitae cumque perspiciatis eius illo sint eum laboriosamlibero ab odit, molestias earum. </p>
+                    <div class="min-w-0">
+                        <p class="text-[9px] font-bold uppercase tracking-[0.16em] text-coral">Especialidad</p>
+                        <h2 id="hero-name" class="font-display text-base font-extrabold text-ink">Consulta General</h2>
+                        <p id="hero-desc" class="line-clamp-2 text-[11px] text-slate-500">Atención médica integral para toda la familia.</p>
                     </div>
                 </div>
             </div>
+
+            <!-- Consulta en línea -->
+            <div class="hero-in absolute -right-2 bottom-8 hidden items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-ink shadow-xl shadow-ink/10 lg:flex" style="--d:.7s">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#ff7a5c" class="size-4"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l8.9 8.9 8.9-8.9a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                Consulta en línea
+            </div>
+
+            <!-- Partículas flotantes -->
+            <span class="hero-float pointer-events-none absolute left-[6%] top-[14%] text-2xl font-bold text-coral/70" style="animation-delay:-1s">+</span>
+            <span class="hero-float pointer-events-none absolute right-[10%] top-[6%] text-xl font-bold text-brand/60" style="animation-delay:-3s">+</span>
+            <span class="hero-float pointer-events-none absolute bottom-[16%] left-[12%] text-lg font-bold text-coral/60" style="animation-delay:-2s">+</span>
+            <span class="hero-float pointer-events-none absolute left-[2%] top-[52%] size-2.5 rounded-full bg-amber-400/80" style="animation-delay:-2.5s"></span>
+            <span class="hero-float pointer-events-none absolute right-[4%] bottom-[34%] size-2 rounded-full bg-brand/60" style="animation-delay:-4s"></span>
+        </div>
+    </div>
+
+    <!-- Selector de especialidades -->
+    <div class="relative mx-auto mt-28 max-w-6xl px-6">
+        <p class="mb-4 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">Explora nuestras especialidades</p>
+        <div id="hero-thumbs" class="flex flex-wrap items-center justify-center gap-2.5" role="group" aria-label="Especialidades">
+            <button type="button" data-key="general" aria-pressed="true" title="Consulta General" class="specialty-pill">
+                <img src="./svg/general.svg" alt="" class="size-5 object-contain opacity-80 invert brightness-0"> <span>Consulta General</span>
+            </button>
+            <button type="button" data-key="pediatria" aria-pressed="false" title="Pediatría" class="specialty-pill">
+                <img src="./svg/pediatria.svg" alt="" class="size-5 object-contain opacity-80 invert brightness-0"> <span>Pediatría</span>
+            </button>
+            <button type="button" data-key="cardiologia" aria-pressed="false" title="Cardiología" class="specialty-pill">
+                <img src="./svg/cardiologia.svg" alt="" class="size-5 object-contain opacity-80 invert brightness-0"> <span>Cardiología</span>
+            </button>
+            <button type="button" data-key="neurologia" aria-pressed="false" title="Neurología" class="specialty-pill">
+                <img src="./svg/neurologia.svg" alt="" class="size-5 object-contain opacity-80 invert brightness-0"> <span>Neurología</span>
+            </button>
+            <button type="button" data-key="oftalmologia" aria-pressed="false" title="Oftalmología" class="specialty-pill">
+                <img src="./svg/oftalmologos.svg" alt="" class="size-5 object-contain opacity-80 invert brightness-0"> <span>Oftalmología</span>
+            </button>
+            <button type="button" data-key="bioanalisis" aria-pressed="false" title="Bioanálisis" class="specialty-pill">
+                <img src="./svg/bioanalizis.svg" alt="" class="size-5 object-contain opacity-80 invert brightness-0"> <span>Bioanálisis</span>
+            </button>
         </div>
     </div>
 </section>
 
-<section class="bg-slate-700 py-16" id="equipo">
-    <div class="max-w-7xl mx-auto px-6">
-        <h2 class="text-3xl items-center text-white text-center font-semibold px-6">Nuestros medicos destacados</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 justify-items-center">
-            <article class="bg-[#1E293B] text-white rounded-xl overflow-hidden shadow-xl 
-                        w-full max-w-[330px] transform transition duration-300 hover:scale-105">
-                <figure class="h-60 w-full overflow-hidden">
-                    <img src="./img-clinica/portrait-professional-medical-worker-posing-picture-with-arms-folded.jpg" 
-                        alt="Foto del doctor" 
-                        class="w-full h-full object-cover object-top">
+<!-- ===================== BARRA DE CONFIANZA ===================== -->
+<section class="border-b border-slate-100 bg-white">
+    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-6 py-9 md:grid-cols-4">
+        <div class="flex items-center gap-3">
+            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <p class="text-sm font-semibold text-ink">Atención personalizada</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <p class="text-sm font-semibold text-ink">Consultas seguras</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-coral/10 text-coral">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="size-5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <p class="text-sm font-semibold text-ink">Cita en 24 horas</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-coral/10 text-coral">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l8.9 8.9 8.9-8.9a5.5 5.5 0 0 0 0-7.8z"/></svg>
+            </span>
+            <p class="text-sm font-semibold text-ink">Seguimiento continuo</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== SOBRE NOSOTROS ===================== -->
+<section id="nosotros" class="bg-cloud py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-2 lg:gap-20">
+        <div class="relative">
+            <div class="pointer-events-none absolute -inset-4 rounded-[2.5rem] border border-brand/15"></div>
+            <img src="./img-clinica/opt/clinica.webp" alt="Instalaciones de Clínica Salud Integral"
+                 width="1100" height="733" loading="lazy" decoding="async"
+                 class="relative w-full rounded-[2rem] object-cover shadow-xl shadow-ink/10">
+            <div class="absolute -bottom-7 -right-4 rounded-2xl bg-ink px-6 py-4 text-white shadow-xl shadow-ink/25">
+                <p class="font-display text-3xl font-extrabold leading-none">15<span class="text-coral">+</span></p>
+                <p class="mt-1 text-[11px] text-slate-300">años cuidando familias</p>
+            </div>
+        </div>
+
+        <div>
+            <span class="eyebrow"><span class="h-px w-6 bg-brand"></span> Sobre nosotros</span>
+            <h2 class="section-title mt-4">Un lugar donde tu bienestar es lo primero</h2>
+            <p class="mt-5 leading-relaxed text-slate-600">
+                Somos una clínica dedicada a acompañarte en cada etapa de tu vida. Combinamos experiencia
+                médica, trato cercano y tecnología para ofrecerte diagnósticos claros y tratamientos
+                pensados para ti.
+            </p>
+
+            <div class="mt-9 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm shadow-ink/5">
+                <div class="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">Nuestros pilares</p>
+                    <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold tracking-wide text-slate-500">03</span>
+                </div>
+
+                <div class="divide-y divide-slate-100">
+                    <div class="group relative flex gap-4 px-6 py-5 transition-colors duration-300 hover:bg-slate-50/80">
+                        <span class="absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-coral transition-transform duration-300 group-hover:scale-y-100"></span>
+                        <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand transition duration-300 group-hover:scale-105 group-hover:bg-brand group-hover:text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l8.9 8.9 8.9-8.9a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                        </span>
+                        <div class="min-w-0">
+                            <div class="flex items-baseline gap-2.5">
+                                <span class="font-display text-xs font-extrabold text-brand/40 transition-colors duration-300 group-hover:text-coral">01</span>
+                                <h3 class="font-display text-base font-bold text-ink transition-transform duration-300 group-hover:translate-x-0.5">Compromiso con tu bienestar</h3>
+                            </div>
+                            <p class="mt-1.5 text-sm leading-relaxed text-slate-500">Te escuchamos, resolvemos tus dudas y diseñamos un plan de cuidado que se adapte a tus necesidades.</p>
+                        </div>
+                    </div>
+
+                    <div class="group relative flex gap-4 px-6 py-5 transition-colors duration-300 hover:bg-slate-50/80">
+                        <span class="absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-coral transition-transform duration-300 group-hover:scale-y-100"></span>
+                        <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-coral/10 text-coral transition duration-300 group-hover:scale-105 group-hover:bg-coral group-hover:text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.42A12 12 0 0 1 21 12c0 4.42-4.03 8-9 8s-9-3.58-9-8a12 12 0 0 1 2.84-1.42L12 14z"/></svg>
+                        </span>
+                        <div class="min-w-0">
+                            <div class="flex items-baseline gap-2.5">
+                                <span class="font-display text-xs font-extrabold text-coral/40 transition-colors duration-300 group-hover:text-coral">02</span>
+                                <h3 class="font-display text-base font-bold text-ink transition-transform duration-300 group-hover:translate-x-0.5">Profesionales capacitados</h3>
+                            </div>
+                            <p class="mt-1.5 text-sm leading-relaxed text-slate-500">Nuestro equipo combina experiencia y formación continua para brindarte una atención de calidad.</p>
+                        </div>
+                    </div>
+
+                    <div class="group relative flex gap-4 px-6 py-5 transition-colors duration-300 hover:bg-slate-50/80">
+                        <span class="absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-coral transition-transform duration-300 group-hover:scale-y-100"></span>
+                        <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-ink/10 text-ink transition duration-300 group-hover:scale-105 group-hover:bg-ink group-hover:text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M3 7h18M3 17h18M7 7v10M17 7v10M7 12h10"/></svg>
+                        </span>
+                        <div class="min-w-0">
+                            <div class="flex items-baseline gap-2.5">
+                                <span class="font-display text-xs font-extrabold text-ink/30 transition-colors duration-300 group-hover:text-coral">03</span>
+                                <h3 class="font-display text-base font-bold text-ink transition-transform duration-300 group-hover:translate-x-0.5">Tecnología y confort</h3>
+                            </div>
+                            <p class="mt-1.5 text-sm leading-relaxed text-slate-500">Instalaciones modernas y herramientas diagnósticas para que tu visita sea cómoda y precisa.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#equipo" class="mt-9 inline-flex items-center gap-2 font-semibold text-brand transition-all hover:gap-3">
+                Conoce a nuestro equipo
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== EQUIPO ===================== -->
+<section id="equipo" class="bg-white py-24">
+    <div class="mx-auto max-w-6xl px-6">
+        <div class="mx-auto max-w-2xl text-center">
+            <span class="eyebrow justify-center"><span class="h-px w-6 bg-brand"></span> Nuestro equipo</span>
+            <h2 class="section-title mt-4">Profesionales que te acompañan</h2>
+            <p class="mt-4 text-slate-600">Médicos comprometidos con tu salud, siempre cerca y disponibles para escucharte.</p>
+        </div>
+
+        <div class="mt-14 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+            <article class="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-ink/10">
+                <figure class="aspect-[4/5] overflow-hidden">
+                    <img src="./img-clinica/opt/doctora-paula.webp" alt="Foto de la doctora Paula Domínguez" width="900" height="1350" loading="lazy" decoding="async" class="size-full object-cover object-top transition duration-500 group-hover:scale-105">
                 </figure>
-                <div class="p-5 space-y-1">
-                    <h3 class="text-lg font-semibold">Doc. Emanuel Hernadez Cruz</h3>
-                    <p class="text-sm opacity-80">Médico general</p>
-                    <ul class="mt-2 space-y-1 text-sm opacity-90">
-                        <li>+12 años de experiencia</li>
-                        <li>Seguimiento médico</li>
-                        <li>Consulta segura</li>
-                    </ul>
+                <div class="p-5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-brand">Medicina general</p>
+                    <h3 class="mt-1 font-display text-lg font-bold">Dra. Paula Domínguez</h3>
+                    <p class="mt-2 text-sm text-slate-500">Atención integral y seguimiento personalizado para cada paciente.</p>
+                    <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
+                        <span>+9 años de experiencia</span>
+                        <span class="grid size-8 place-items-center rounded-full bg-brand/10 text-brand transition group-hover:bg-brand group-hover:text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </span>
+                    </div>
                 </div>
             </article>
 
-            <article class="bg-[#1E293B] text-white rounded-xl overflow-hidden shadow-xl 
-                        w-full max-w-[330px] transform transition duration-300 hover:scale-105">
-                <figure class="h-60 w-full overflow-hidden">
-                    <img src="./img-clinica/front-view-smiley-male-doctor.jpg" 
-                        alt="Foto del doctor" 
-                        class="w-full h-full object-cover object-top">
+            <article class="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-ink/10">
+                <figure class="aspect-[4/5] overflow-hidden">
+                    <img src="./img-clinica/opt/doctor-emanuel.webp" alt="Foto del doctor Emanuel Hernández" width="760" height="1139" loading="lazy" decoding="async" class="size-full object-cover object-top transition duration-500 group-hover:scale-105">
                 </figure>
-
-                <div class="p-5 space-y-1">
-                    <h3 class="text-lg font-semibold">Dr. Mateo Rivas Calderón</h3>
-                    <p class="text-sm opacity-80">Médico general</p>
-                    <ul class="mt-2 space-y-1 text-sm opacity-90">
-                        <li>+6 años de experiencia</li>
-                        <li>Seguimiento médico</li>
-                        <li>Consulta segura</li>
-                    </ul>
+                <div class="p-5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-brand">Medicina general</p>
+                    <h3 class="mt-1 font-display text-lg font-bold">Dr. Emanuel Hernández</h3>
+                    <p class="mt-2 text-sm text-slate-500">Diagnóstico preciso y planes de tratamiento claros y cercanos.</p>
+                    <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
+                        <span>+12 años de experiencia</span>
+                        <span class="grid size-8 place-items-center rounded-full bg-brand/10 text-brand transition group-hover:bg-brand group-hover:text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </span>
+                    </div>
                 </div>
             </article>
 
-            <article class="bg-[#1E293B] text-white rounded-xl overflow-hidden shadow-xl 
-                        w-full max-w-[330px] transform transition duration-300 hover:scale-105">
-                <figure class="h-60 w-full overflow-hidden">
-                    <img src="./img-clinica/beautiful-young-female-doctor-looking-camera-office.jpg" 
-                        alt="Foto del doctor" 
-                        class="w-full h-full object-cover object-top">
+            <article class="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-ink/10">
+                <figure class="aspect-[4/5] overflow-hidden">
+                    <img src="./img-clinica/opt/doctor-mateo.webp" alt="Foto del doctor Mateo Rivas" width="760" height="1140" loading="lazy" decoding="async" class="size-full object-cover object-top transition duration-500 group-hover:scale-105">
                 </figure>
-
-                <div class="p-5 space-y-1">
-                    <h3 class="text-lg font-semibold">Dra. Paula Domínguez Vera</h3>
-                    <p class="text-sm opacity-80">Médico general</p>
-                    <ul class="mt-2 space-y-1 text-sm opacity-90">
-                        <li>+7 años de experiencia</li>
-                        <li>Seguimiento médico</li>
-                        <li>Consulta segura</li>
-                    </ul>
+                <div class="p-5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-coral">Atención preventiva</p>
+                    <h3 class="mt-1 font-display text-lg font-bold">Dr. Mateo Rivas</h3>
+                    <p class="mt-2 text-sm text-slate-500">Prevención y bienestar como base de una vida saludable.</p>
+                    <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
+                        <span>+6 años de experiencia</span>
+                        <span class="grid size-8 place-items-center rounded-full bg-coral/10 text-coral transition group-hover:bg-coral group-hover:text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </span>
+                    </div>
                 </div>
             </article>
-            <article class="bg-[#1E293B] text-white rounded-xl overflow-hidden shadow-xl 
-                        w-full max-w-[330px] transform transition duration-300 hover:scale-105">
-                <figure class="h-60 w-full overflow-hidden">
-                    <img src="./img-clinica/healthcare-workers-preventing-virus-quarantine-campaign-concept-cheerful-friendly-asian-female-physician-doctor-with-clipboard-daily-checkup-standing-white-background.jpg" 
-                        alt="Foto del doctor" 
-                        class="w-full h-full object-cover object-top">
-                </figure>
 
-                <div class="p-5 space-y-1">
-                    <h3 class="text-lg font-semibold">Dra. Sofía Alvarado Torres</h3>
-                    <p class="text-sm opacity-80">Médico general</p>
-                    <ul class="mt-2 space-y-1 text-sm opacity-90">
-                        <li>+4 años de experiencia</li>
-                        <li>Seguimiento médico</li>
-                        <li>Consulta segura</li>
-                    </ul>
+            <article class="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-ink/10">
+                <figure class="aspect-[4/5] overflow-hidden">
+                    <img src="./img-clinica/opt/doctora-sofia.webp" alt="Foto de la doctora Sofía Alvarado" width="760" height="507" loading="lazy" decoding="async" class="size-full object-cover object-top transition duration-500 group-hover:scale-105">
+                </figure>
+                <div class="p-5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-coral">Medicina interna</p>
+                    <h3 class="mt-1 font-display text-lg font-bold">Dra. Sofía Alvarado</h3>
+                    <p class="mt-2 text-sm text-slate-500">Seguimiento de enfermedades crónicas y chequeos completos.</p>
+                    <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
+                        <span>+7 años de experiencia</span>
+                        <span class="grid size-8 place-items-center rounded-full bg-coral/10 text-coral transition group-hover:bg-coral group-hover:text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </span>
+                    </div>
                 </div>
             </article>
         </div>
     </div>
 </section>
 
-<section id="servicios">
-    <div class="max-w-6xl mx-auto px-6 py-16">
-        <h2 class="text-4xl font-bold text-center mb-10">Nuestros Servicios</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="group bg-[#1E293B] p-6 rounded-lg shadow-lg text-left relative overflow-hidden
-            transition-transform duration-300 hover:-translate-y-1">
-                <h3 class="text-2xl font-semibold mb-3 text-white">Consulta General</h3>
-                <p class="text-white mb-10">
-                    Atención médica integral para toda la familia, con diagnósticos precisos y tratamientos personalizados.
-                </p>
-                <img src="./svg/general.svg" alt="Medicina general"
-                    class="absolute bottom-4 right-4  w-20 h-20  opacity-40
-                            filter invert brightness-0
-                            transform transition-transform duration-300 ease-out
-                            group-hover:-rotate-22">
-            </div>
-            <div class="group bg-[#1E293B] p-6 rounded-lg shadow-lg text-left relative overflow-hidden
-            transition-transform duration-300 hover:-translate-y-1">
-                <h3 class="text-2xl font-semibold mb-3 text-white">Pediatría</h3>
-                <p class="text-white mb-10">
-                    Cuidado especializado para niños y adolescentes, asegurando su crecimiento y desarrollo saludable.
-                </p>
-                <img src="./svg/pediatria.svg" alt="Pediatría"
-                    class="absolute bottom-4 right-4  w-20 h-20  opacity-40
-                            filter invert brightness-0
-                            transform transition-transform duration-300 ease-out
-                            group-hover:-rotate-22">
-            </div>
-            <div class="group bg-[#1E293B] p-6 rounded-lg shadow-lg text-left relative overflow-hidden
-            transition-transform duration-300 hover:-translate-y-1">
-                <h3 class="text-2xl font-semibold mb-3 text-white">Cardiología</h3>
-                <p class="text-white mb-10">
-                    Diagnóstico y seguimiento de la salud cardiovascular con tecnología y atención especializada.
-                </p>
-                <img src="./svg/cardiologia.svg" alt="Cardiología"
-                    class="absolute bottom-4 right-4  w-20 h-20  opacity-40
-                            filter invert brightness-0
-                            transform transition-transform duration-300 ease-out
-                            group-hover:-rotate-22">
-            </div>
-            <div class="group bg-[#1E293B] p-6 rounded-lg shadow-lg text-left relative overflow-hidden
-            transition-transform duration-300 hover:-translate-y-1">
-                <h3 class="text-2xl font-semibold mb-3 text-white">Neurología</h3>
-                <p class="text-white mb-10">
-                    Evaluación y tratamiento de trastornos del sistema nervioso con enfoque clínico integral.
-                </p>
-                <img src="./svg/neurologia.svg" alt="Neurología"
-                    class="absolute bottom-4 right-4  w-20 h-20  opacity-40
-                            filter invert brightness-0
-                            transform transition-transform duration-300 ease-out
-                            group-hover:-rotate-22">
-            </div>
-            <div class="group bg-[#1E293B] p-6 rounded-lg shadow-lg text-left relative overflow-hidden
-            transition-transform duration-300 hover:-translate-y-1">
-                <h3 class="text-2xl font-semibold mb-3 text-white">Oftalmología</h3>
-                <p class="text-white mb-10">
-                    Diagnóstico y cuidado de la salud visual para todas las edades.
-                </p>
-                <img src="./svg/oftalmologos.svg" alt="Oftalmología"
-                    class="absolute bottom-4 right-4  w-20 h-20  opacity-40
-                            filter invert brightness-0
-                            transform transition-transform duration-300 ease-out
-                            group-hover:-rotate-22">
-            </div>
-            <div class="group bg-[#1E293B] p-6 rounded-lg shadow-lg text-left relative overflow-hidden
-            transition-transform duration-300 hover:-translate-y-1">
-                <h3 class="text-2xl font-semibold mb-3 text-white">Bioanálisis</h3>
-                <p class="text-white mb-10">
-                    Exámenes clínicos y de laboratorio para apoyar diagnósticos médicos precisos.
-                </p>
-                <img src="./svg/bioanalizis.svg" alt="Bioanálisis"
-                    class="absolute bottom-4 right-4 w-20 h-20 opacity-40
-                            filter invert brightness-0
-                            transform transition-transform duration-300 ease-out
-                            group-hover:-rotate-22">
-            </div>
-        </div text-white>
+<!-- ===================== SERVICIOS ===================== -->
+<section id="servicios" class="relative overflow-hidden bg-ink py-24 text-white">
+    <div class="pointer-events-none absolute -left-40 top-1/4 size-[420px] rounded-full bg-brand/20 blur-[100px]"></div>
+    <div class="pointer-events-none absolute -right-32 bottom-0 size-[380px] rounded-full bg-coral/15 blur-[100px]"></div>
+
+    <div class="relative mx-auto max-w-6xl px-6">
+        <div class="mx-auto max-w-2xl text-center">
+            <span class="eyebrow-light justify-center"><span class="h-px w-6 bg-brand-soft"></span> Lo que hacemos</span>
+            <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.75rem]">Servicios pensados para ti</h2>
+            <p class="mt-4 text-slate-300">Cuidado especializado en cada etapa de tu vida, con un mismo objetivo: que te sientas bien.</p>
+        </div>
+
+        <div class="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:auto-rows-[minmax(220px,auto)]">
+
+            <!-- Tarjeta destacada -->
+            <article class="group relative overflow-hidden rounded-3xl border border-brand/30 bg-gradient-to-br from-brand/25 via-white/[0.06] to-coral/15 p-7 transition duration-300 hover:-translate-y-1 hover:border-coral/50 sm:col-span-2 lg:col-span-7 lg:p-9">
+                <span class="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full border border-white/10 transition-transform duration-700 group-hover:scale-125"></span>
+                <span class="pointer-events-none absolute -bottom-24 -left-16 size-56 rounded-full bg-coral/10 blur-3xl"></span>
+
+                <div class="relative flex items-start justify-between gap-4">
+                    <span class="grid size-16 place-items-center rounded-2xl bg-coral p-4 shadow-lg shadow-coral/30 ring-1 ring-white/20 transition duration-500 group-hover:-rotate-12 group-hover:scale-110">
+                        <img src="./svg/general.svg" alt="" class="size-full object-contain invert brightness-0">
+                    </span>
+                    <span class="rounded-full border border-coral/40 bg-coral/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-coral">Más solicitado</span>
+                </div>
+
+                <div class="relative mt-10">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-soft">01 / Atención primaria</p>
+                    <h3 class="mt-3 font-display text-3xl font-extrabold lg:text-4xl">Consulta General</h3>
+                    <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-200">Atención médica integral para toda la familia, con diagnósticos precisos y tratamientos personalizados que se adaptan a ti.</p>
+                </div>
+
+                <div class="relative mt-8 flex items-center justify-between gap-4 border-t border-white/10 pt-5">
+                    <span class="text-xs text-slate-400">Diagnóstico · Tratamiento · Seguimiento</span>
+                    <a href="#contacto" aria-label="Agendar consulta general" class="grid size-11 shrink-0 place-items-center rounded-full bg-white text-ink transition duration-300 group-hover:bg-coral group-hover:text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Tarjetas secundarias -->
+            <article class="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-6 transition duration-300 hover:-translate-y-1 hover:border-brand/40 hover:bg-white/[0.07] lg:col-span-5 lg:p-8">
+                <span class="pointer-events-none absolute right-5 top-3 font-display text-5xl font-extrabold text-white/[0.04] transition-colors duration-500 group-hover:text-white/[0.09]">02</span>
+                <span class="absolute inset-x-6 bottom-0 h-0.5 origin-left scale-x-0 rounded-full bg-brand transition-transform duration-500 group-hover:scale-x-100"></span>
+                <span class="grid size-12 place-items-center rounded-xl bg-brand/20 p-3 ring-1 ring-brand/30 transition duration-500 group-hover:rotate-6 group-hover:scale-110">
+                    <img src="./svg/pediatria.svg" alt="" class="size-full object-contain invert brightness-0">
+                </span>
+                <h3 class="mt-6 font-display text-xl font-bold">Pediatría</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-400">Cuidado especializado para niños y adolescentes, acompañando su crecimiento saludable.</p>
+                <span class="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-brand-soft transition-all duration-300 group-hover:gap-3 group-hover:text-white">Explorar
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+            </article>
+
+            <article class="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-6 transition duration-300 hover:-translate-y-1 hover:border-coral/40 hover:bg-white/[0.07] lg:col-span-4">
+                <span class="pointer-events-none absolute right-5 top-3 font-display text-5xl font-extrabold text-white/[0.04] transition-colors duration-500 group-hover:text-white/[0.09]">03</span>
+                <span class="absolute inset-x-6 bottom-0 h-0.5 origin-left scale-x-0 rounded-full bg-coral transition-transform duration-500 group-hover:scale-x-100"></span>
+                <span class="grid size-12 place-items-center rounded-xl bg-coral/20 p-3 ring-1 ring-coral/30 transition duration-500 group-hover:-rotate-6 group-hover:scale-110">
+                    <img src="./svg/cardiologia.svg" alt="" class="size-full object-contain invert brightness-0">
+                </span>
+                <h3 class="mt-6 font-display text-xl font-bold">Cardiología</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-400">Diagnóstico y seguimiento de la salud cardiovascular con tecnología especializada.</p>
+                <span class="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-coral transition-all duration-300 group-hover:gap-3 group-hover:text-white">Explorar
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+            </article>
+
+            <article class="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-6 transition duration-300 hover:-translate-y-1 hover:border-coral/40 hover:bg-white/[0.07] lg:col-span-4">
+                <span class="pointer-events-none absolute right-5 top-3 font-display text-5xl font-extrabold text-white/[0.04] transition-colors duration-500 group-hover:text-white/[0.09]">04</span>
+                <span class="absolute inset-x-6 bottom-0 h-0.5 origin-left scale-x-0 rounded-full bg-coral transition-transform duration-500 group-hover:scale-x-100"></span>
+                <span class="grid size-12 place-items-center rounded-xl bg-coral/20 p-3 ring-1 ring-coral/30 transition duration-500 group-hover:rotate-6 group-hover:scale-110">
+                    <img src="./svg/neurologia.svg" alt="" class="size-full object-contain invert brightness-0">
+                </span>
+                <h3 class="mt-6 font-display text-xl font-bold">Neurología</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-400">Evaluación y tratamiento del sistema nervioso con un enfoque clínico integral.</p>
+                <span class="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-coral transition-all duration-300 group-hover:gap-3 group-hover:text-white">Explorar
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+            </article>
+
+            <article class="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-6 transition duration-300 hover:-translate-y-1 hover:border-brand/40 hover:bg-white/[0.07] lg:col-span-4">
+                <span class="pointer-events-none absolute right-5 top-3 font-display text-5xl font-extrabold text-white/[0.04] transition-colors duration-500 group-hover:text-white/[0.09]">05</span>
+                <span class="absolute inset-x-6 bottom-0 h-0.5 origin-left scale-x-0 rounded-full bg-brand transition-transform duration-500 group-hover:scale-x-100"></span>
+                <span class="grid size-12 place-items-center rounded-xl bg-brand/20 p-3 ring-1 ring-brand/30 transition duration-500 group-hover:-rotate-6 group-hover:scale-110">
+                    <img src="./svg/oftalmologos.svg" alt="" class="size-full object-contain invert brightness-0">
+                </span>
+                <h3 class="mt-6 font-display text-xl font-bold">Oftalmología</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-400">Diagnóstico y cuidado de la salud visual para todas las edades.</p>
+                <span class="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-brand-soft transition-all duration-300 group-hover:gap-3 group-hover:text-white">Explorar
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+            </article>
+
+            <!-- Tarjeta ancha + CTA, rompiendo el patrón -->
+            <article class="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-6 transition duration-300 hover:-translate-y-1 hover:border-coral/40 hover:bg-white/[0.07] sm:col-span-2 lg:col-span-5 lg:flex lg:items-center lg:gap-6">
+                <span class="pointer-events-none absolute -bottom-10 right-4 font-display text-6xl font-extrabold text-white/[0.04]">06</span>
+                <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-coral/20 p-3 ring-1 ring-coral/30 transition duration-500 group-hover:rotate-6 group-hover:scale-110">
+                    <img src="./svg/bioanalizis.svg" alt="" class="size-full object-contain invert brightness-0">
+                </span>
+                <div>
+                    <h3 class="mt-4 font-display text-xl font-bold lg:mt-0">Bioanálisis</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-400">Exámenes clínicos y de laboratorio que apoyan diagnósticos rápidos y precisos.</p>
+                </div>
+            </article>
+
+            <article class="group relative overflow-hidden rounded-3xl bg-coral p-7 transition duration-300 hover:-translate-y-1 sm:col-span-2 lg:col-span-7 lg:flex lg:items-center lg:justify-between lg:gap-8">
+                <span class="pointer-events-none absolute -right-10 -top-20 size-56 rounded-full border-[22px] border-white/10 transition-transform duration-700 group-hover:scale-125"></span>
+                <div class="relative">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-white/80">¿No sabes por dónde empezar?</p>
+                    <h3 class="mt-2 font-display text-2xl font-extrabold text-white">Te ayudamos a elegir</h3>
+                    <p class="mt-2 max-w-md text-sm leading-relaxed text-white/85">Agenda una valoración y encontraremos juntos el cuidado que necesitas.</p>
+                </div>
+                <a href="#contacto" class="relative mt-6 inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-coral shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-slate-50 lg:mt-0">
+                    Agendar valoración
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+            </article>
+        </div>
     </div>
 </section>
 
-<section class="bg-slate-100 py-16" id="contacto">
-    <div class="max-w-3xl mx-auto px-6">
+<!-- ===================== CONTACTO ===================== -->
+<section id="contacto" class="bg-gradient-to-b from-white to-blue-50 py-24">
+    <div class="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        <div>
+            <span class="eyebrow"><span class="h-px w-6 bg-brand"></span> Contacto</span>
+            <h2 class="section-title mt-4">Hablemos de tu salud</h2>
+            <p class="mt-5 leading-relaxed text-slate-600">
+                ¿Tienes alguna duda o necesitas agendar una consulta? Déjanos tus datos y nuestro equipo
+                te contactará a la brevedad para ayudarte.
+            </p>
 
-        <h2 class="text-4xl font-bold text-center mb-10">
-            Contáctanos
-        </h2>
+            <div class="mt-9 space-y-5">
+                <div class="flex items-center gap-4">
+                    <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+                    </span>
+                    <div>
+                        <p class="text-xs text-slate-500">Llámanos</p>
+                        <p class="font-semibold text-ink">+52 55 1234 5678</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-coral/10 text-coral">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+                    </span>
+                    <div>
+                        <p class="text-xs text-slate-500">Escríbenos</p>
+                        <p class="font-semibold text-ink">contacto@clinicasalud.com</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-ink/10 text-ink">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </span>
+                    <div>
+                        <p class="text-xs text-slate-500">Encuéntranos</p>
+                        <p class="font-semibold text-ink">Av. Salud 123, Ciudad de México</p>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-        <form class="bg-white rounded-xl shadow-lg p-8 space-y-6">
-            <div>
-                <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
-                    Correo electrónico
-                </label>
-                <input 
-                    type="email" 
-                    id="email" 
-                    name="email"
-                    placeholder="tucorreo@gmail.com"
-                    required
-                    class="w-full px-4 py-3 rounded-lg border border-gray-300
-                        focus:outline-none focus:ring-2 focus:ring-blue-500"
-                >
-            </div>
-            <div>
-                <label for="mensaje" class="block text-sm font-semibold text-gray-700 mb-2">
-                    Mensaje
-                </label>
-                <textarea 
-                    id="mensaje" 
-                    name="mensaje"
-                    rows="5"
-                    placeholder="Escribe tu mensaje aquí..."
-                    required
-                    class="w-full px-4 py-3 rounded-lg border border-gray-300
-                        focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
-                ></textarea>
-            </div>
-            <div class="text-center">
-                <button 
-                    type="submit"
-                    class="bg-blue-600 text-white font-semibold px-8 py-3 rounded-lg
-                        transition-colors duration-300 hover:bg-blue-700"
-                >
-                    Enviar mensaje
+        <div class="rounded-3xl border border-white bg-white p-7 shadow-2xl shadow-ink/10 sm:p-9">
+            <h3 class="font-display text-2xl font-extrabold">Agenda tu cita</h3>
+            <p class="mt-1 text-sm text-slate-500">Completa el formulario y te contactaremos pronto.</p>
+
+            <form id="form-contacto" class="mt-7 space-y-5">
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <div>
+                        <label for="nombre" class="field-label">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre" class="field">
+                    </div>
+                    <div>
+                        <label for="email" class="field-label">Correo electrónico</label>
+                        <input type="email" id="email" name="email" required placeholder="tucorreo@gmail.com" class="field">
+                    </div>
+                </div>
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <div>
+                        <label for="telefono" class="field-label">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="55 1234 5678" class="field">
+                    </div>
+                    <div>
+                        <label for="especialidad" class="field-label">Especialidad</label>
+                        <select id="especialidad" name="especialidad" class="field">
+                            <option value="">Selecciona una opción</option>
+                            <option>Consulta General</option>
+                            <option>Pediatría</option>
+                            <option>Cardiología</option>
+                            <option>Neurología</option>
+                            <option>Oftalmología</option>
+                            <option>Bioanálisis</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="mensaje" class="field-label">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Cuéntanos en qué podemos ayudarte..." class="field resize-none"></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-full">
+                    Enviar solicitud
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
-            </div>
-
-        </form>
-    </div>
-</section>
-
-<section id="horarios" class="bg-slate-100 py-16">
-    <div class="max-w-6xl mx-auto px-6">
-
-        <h2 class="text-4xl font-bold text-center mb-12">
-            Horarios y Ubicación
-        </h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-            <div class="bg-white rounded-xl shadow-lg p-8">
-                <h3 class="text-2xl font-semibold mb-6">
-                    Horarios de Atención
-                </h3>
-
-                <ul class="space-y-4 text-gray-700">
-                    <li class="flex justify-between border-b pb-2">
-                        <span>Lunes - Viernes</span>
-                        <span class="font-semibold">8:00 am – 6:00 pm</span>
-                    </li>
-                    <li class="flex justify-between border-b pb-2">
-                        <span>Sábado</span>
-                        <span class="font-semibold">9:00 am – 2:00 pm</span>
-                    </li>
-                    <li class="flex justify-between">
-                        <span>Domingo</span>
-                        <span class="font-semibold text-red-500">Cerrado</span>
-                    </li>
-                </ul>
-
-                <p class="mt-6 text-sm text-gray-500">
-                    Atención con cita previa o consulta directa según disponibilidad.
-                </p>
-            </div>
-            <div class="w-full h-[350px] rounded-xl overflow-hidden shadow-lg">
-                <iframe 
-                    class="w-full h-full border-0"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.6469652586946!2d-99.133208!3d19.432608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff4f7b6b9d5f%3A0x8c4e3f0a8b6f0b0b!2sCiudad%20de%20M%C3%A9xico!5e0!3m2!1ses!2smx!4v0000000000000">
-                </iframe>
-            </div>
-
+                <p id="form-status" role="status" class="hidden rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700"></p>
+            </form>
         </div>
     </div>
 </section>
 
-<footer class="bg-[#1E293B] text-gray-300">
-    <div class="max-w-6xl mx-auto px-6 py-14">
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-            <div>
-                <h3 class="text-2xl font-bold text-white mb-4">
-                    Clínica Salud Integral
-                </h3>
-                <p class="text-sm leading-relaxed">
-                    Brindamos atención médica profesional con enfoque humano, prevención
-                    y cuidado integral para toda la familia.
-                </p>
-            </div>
-            <div>
-                <h4 class="text-lg font-semibold text-white mb-4">
-                    Enlaces rápidos
-                </h4>
-                <ul class="space-y-3 text-sm">
-                    <li><a href="#servicios" class="hover:text-white transition-colors">Servicios</a></li>
-                    <li><a href="#doctores" class="hover:text-white transition-colors">Doctores</a></li>
-                    <li><a href="#horarios" class="hover:text-white transition-colors">Horarios</a></li>
-                    <li><a href="#contacto" class="hover:text-white transition-colors">Contacto</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="text-lg font-semibold text-white mb-4">
-                    Contacto
-                </h4>
-                <ul class="space-y-3 text-sm">
-                    <li>📍 Av. Salud 123, Ciudad</li>
-                    <li>📞 +52 55 1234 5678</li>
-                    <li>✉️ contacto@clinicasalud.com</li>
-                    <li>🕒 Lun - Vie: 8:00 – 18:00</li>
-                </ul>
-            </div>
-
+<!-- ===================== HORARIOS Y UBICACIÓN ===================== -->
+<section id="horarios" class="bg-white py-24">
+    <div class="mx-auto max-w-6xl px-6">
+        <div class="mx-auto max-w-2xl text-center">
+            <span class="eyebrow justify-center"><span class="h-px w-6 bg-brand"></span> Horarios y ubicación</span>
+            <h2 class="section-title mt-4">Estamos aquí para ti</h2>
+            <p class="mt-4 text-slate-600">Encuéntranos fácilmente y conoce nuestros horarios de atención.</p>
         </div>
 
-        <div class="border-t border-slate-600 mt-12 pt-6 text-center text-sm text-gray-400">
-            © 2025 Clínica Salud Integral. Todos los derechos reservados.
+        <div class="mt-14 grid gap-8 lg:grid-cols-2">
+            <div class="rounded-3xl border border-slate-100 bg-cloud p-8 shadow-sm">
+                <h3 class="font-display text-2xl font-extrabold">Horarios de atención</h3>
+                <ul class="mt-7 space-y-4 text-sm">
+                    <li class="flex items-center justify-between border-b border-slate-200 pb-4">
+                        <span class="font-medium text-slate-600">Lunes a viernes</span>
+                        <span class="font-bold text-ink">8:00 – 18:00</span>
+                    </li>
+                    <li class="flex items-center justify-between border-b border-slate-200 pb-4">
+                        <span class="font-medium text-slate-600">Sábado</span>
+                        <span class="font-bold text-ink">9:00 – 14:00</span>
+                    </li>
+                    <li class="flex items-center justify-between">
+                        <span class="font-medium text-slate-600">Domingo</span>
+                        <span class="font-bold text-coral">Cerrado</span>
+                    </li>
+                </ul>
+                <div class="mt-7 flex items-start gap-3 rounded-xl bg-white p-4 text-sm text-slate-600 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="mt-0.5 size-5 shrink-0 text-brand"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    <p>Atención con cita previa o consulta directa según disponibilidad. Urgencias 24 horas.</p>
+                </div>
+                <a href="#contacto" class="btn-primary mt-7 w-full">Agendar una cita</a>
+            </div>
+
+            <div class="relative h-[420px] overflow-hidden rounded-3xl bg-[#eaf1f7] shadow-lg">
+                <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 size-full" role="img" aria-label="Mapa ilustrado de la zona de la clínica">
+                    <rect width="800" height="500" fill="#edf3f8"/>
+                    <rect x="40" y="40" width="170" height="120" rx="18" fill="#d9ecd9"/>
+                    <rect x="560" y="300" width="200" height="150" rx="18" fill="#d9ecd9"/>
+                    <rect x="40" y="240" width="150" height="110" rx="10" fill="#e1e9f0"/>
+                    <rect x="270" y="240" width="210" height="110" rx="10" fill="#e1e9f0"/>
+                    <rect x="550" y="50" width="210" height="120" rx="10" fill="#e1e9f0"/>
+                    <rect x="270" y="410" width="200" height="70" rx="10" fill="#e1e9f0"/>
+                    <g stroke="#ffffff" stroke-width="20" fill="none">
+                        <path d="M0 215 H800"/><path d="M0 390 H800"/>
+                        <path d="M245 0 V500"/><path d="M525 0 V500"/>
+                    </g>
+                    <g stroke="#d7e2ec" stroke-width="2" stroke-dasharray="9 9" fill="none">
+                        <path d="M0 305 H800"/><path d="M0 95 H800"/>
+                    </g>
+                    <g fill="#cbd8e5">
+                        <circle cx="120" cy="300" r="6"/><circle cx="330" cy="160" r="6"/>
+                        <circle cx="620" cy="215" r="6"/><circle cx="700" cy="440" r="6"/>
+                    </g>
+                </svg>
+
+                <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 60" class="h-16 w-14 drop-shadow-xl">
+                        <path fill="#ff7a5c" d="M24 0C10.7 0 0 10.7 0 24c0 18 24 36 24 36s24-18 24-36C48 10.7 37.3 0 24 0z"/>
+                        <circle cx="24" cy="24" r="9" fill="#ffffff"/>
+                        <path stroke="#ff7a5c" stroke-width="3.5" stroke-linecap="round" d="M24 18v12M18 24h12"/>
+                    </svg>
+                </div>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Clinica+Salud+Integral" target="_blank" rel="noopener noreferrer"
+                   class="absolute right-5 top-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-ink shadow-lg transition hover:-translate-y-0.5 hover:text-brand">
+                    Abrir en Maps
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
+
+                <div class="absolute bottom-5 left-5 rounded-xl bg-white px-5 py-3 shadow-lg">
+                    <p class="text-xs font-bold text-ink">Clínica Salud Integral</p>
+                    <p class="text-xs text-slate-500">Av. Salud 123, Ciudad de México</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== CTA FINAL ===================== -->
+<section class="relative overflow-hidden bg-coral">
+    <div class="pointer-events-none absolute -right-16 -top-24 size-72 rounded-full border-[30px] border-white/10"></div>
+    <div class="pointer-events-none absolute -bottom-24 left-1/4 size-64 rounded-full border-[24px] border-white/10"></div>
+    <div class="relative mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 px-6 py-14 text-center md:flex-row md:text-left">
+        <div>
+            <h2 class="font-display text-3xl font-extrabold text-white sm:text-4xl">¿Listo para cuidar tu salud?</h2>
+            <p class="mt-2 text-white/85">Da el primer paso. Agenda tu consulta hoy mismo, es rápido y sencillo.</p>
+        </div>
+        <a href="#contacto" class="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-coral shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-slate-50">
+            Agendar cita
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+    </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-ink text-slate-300">
+    <div class="mx-auto max-w-6xl px-6 py-16">
+        <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+            <div>
+                <a href="#inicio" class="inline-flex items-center gap-3 text-white">
+                    <span class="grid size-10 place-items-center rounded-xl bg-coral">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" class="size-6 text-white"><path d="M12 4v16M4 12h16"/></svg>
+                    </span>
+                    <span class="font-display text-lg font-extrabold tracking-tight">salud<span class="text-coral">+</span>integral</span>
+                </a>
+                <p class="mt-5 text-sm leading-relaxed">Atención médica profesional con enfoque humano, prevención y cuidado integral para toda la familia.</p>
+                <div class="mt-6 flex gap-3">
+                    <a href="#contacto" aria-label="Facebook" class="grid size-9 place-items-center rounded-lg border border-white/15 transition hover:border-coral hover:text-coral">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-4"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5H17V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H8v3.1h2.6v8h2.9z"/></svg>
+                    </a>
+                    <a href="#contacto" aria-label="Instagram" class="grid size-9 place-items-center rounded-lg border border-white/15 transition hover:border-coral hover:text-coral">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                    </a>
+                    <a href="#contacto" aria-label="Correo" class="grid size-9 place-items-center rounded-lg border border-white/15 transition hover:border-coral hover:text-coral">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-display text-base font-bold text-white">Enlaces rápidos</h3>
+                <ul class="mt-5 space-y-3 text-sm">
+                    <li><a href="#nosotros" class="transition hover:text-coral">Sobre nosotros</a></li>
+                    <li><a href="#equipo" class="transition hover:text-coral">Nuestro equipo</a></li>
+                    <li><a href="#servicios" class="transition hover:text-coral">Servicios</a></li>
+                    <li><a href="#horarios" class="transition hover:text-coral">Horarios</a></li>
+                    <li><a href="#contacto" class="transition hover:text-coral">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="font-display text-base font-bold text-white">Servicios</h3>
+                <ul class="mt-5 space-y-3 text-sm">
+                    <li><a href="#servicios" class="transition hover:text-coral">Consulta General</a></li>
+                    <li><a href="#servicios" class="transition hover:text-coral">Pediatría</a></li>
+                    <li><a href="#servicios" class="transition hover:text-coral">Cardiología</a></li>
+                    <li><a href="#servicios" class="transition hover:text-coral">Neurología</a></li>
+                    <li><a href="#servicios" class="transition hover:text-coral">Oftalmología</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="font-display text-base font-bold text-white">Contacto</h3>
+                <ul class="mt-5 space-y-3 text-sm">
+                    <li>Av. Salud 123, Ciudad de México</li>
+                    <li>+52 55 1234 5678</li>
+                    <li>contacto@clinicasalud.com</li>
+                    <li>Lun – Vie: 8:00 – 18:00</li>
+                </ul>
+            </div>
         </div>
 
+        <div class="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-7 text-xs text-slate-400 sm:flex-row">
+            <p>© <span id="year">2026</span> Clínica Salud Integral. Todos los derechos reservados.</p>
+            <div class="flex gap-6">
+                <a href="#inicio" class="transition hover:text-white">Aviso de privacidad</a>
+                <a href="#inicio" class="transition hover:text-white">Términos de uso</a>
+            </div>
+        </div>
     </div>
 </footer>
+
+<button id="back-to-top" type="button" aria-label="Volver arriba"
+        class="fixed bottom-6 right-6 z-40 grid size-12 translate-y-4 place-items-center rounded-full bg-ink text-white opacity-0 shadow-xl shadow-ink/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-coral">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="m18 15-6-6-6 6"/></svg>
+</button>
+
 <script src="./src/js/main.js"></script>
+
+<script>
+    // Selector interactivo de especialidades del hero
+    (() => {
+        const especialidades = {
+            general:      { nombre: "Consulta General", texto: "Atención médica integral para toda la familia.",        img: "./svg/general.svg" },
+            pediatria:    { nombre: "Pediatría",        texto: "Cuidado especializado para niños y adolescentes.",     img: "./svg/pediatria.svg" },
+            cardiologia:  { nombre: "Cardiología",      texto: "Diagnóstico y seguimiento de tu salud cardiovascular.", img: "./svg/cardiologia.svg" },
+            neurologia:   { nombre: "Neurología",       texto: "Evaluación y tratamiento del sistema nervioso.",        img: "./svg/neurologia.svg" },
+            oftalmologia: { nombre: "Oftalmología",     texto: "Diagnóstico y cuidado de tu salud visual.",             img: "./svg/oftalmologos.svg" },
+            bioanalisis:  { nombre: "Bioanálisis",      texto: "Exámenes de laboratorio para diagnósticos precisos.",   img: "./svg/bioanalizis.svg" }
+        };
+
+        const icono   = document.getElementById("hero-icon");
+        const caption = document.getElementById("hero-caption");
+        const nombre  = document.getElementById("hero-name");
+        const texto   = document.getElementById("hero-desc");
+        const botones = document.querySelectorAll("#hero-thumbs button");
+
+        let activa = "general";
+
+        botones.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const key = btn.dataset.key;
+                if (key === activa) return;
+                activa = key;
+
+                botones.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+                icono.dataset.swapping = "true";
+                caption.dataset.swapping = "true";
+
+                setTimeout(() => {
+                    const esp = especialidades[key];
+                    icono.src = esp.img;
+                    icono.alt = esp.nombre;
+                    nombre.textContent = esp.nombre;
+                    texto.textContent = esp.texto;
+                    icono.dataset.swapping = "false";
+                    caption.dataset.swapping = "false";
+                }, 250);
+            });
+        });
+    })();
+
+    // Envío del formulario (demo)
+    const form = document.getElementById("form-contacto");
+    form?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const status = document.getElementById("form-status");
+        status.textContent = "¡Gracias! Hemos recibido tu solicitud. Te contactaremos muy pronto.";
+        status.classList.remove("hidden");
+        form.reset();
+    });
+</script>
 </body>
 </html>

@@ -1,0 +1,9 @@
+# Las imágenes originales pesan ~40 MB y no se usan:
+# la web sirve las versiones WebP de img-clinica/opt/
+img-clinica/*.jpg
+img-clinica/*.jpeg
+img-clinica/*.png
+
+# Archivos de desarrollo
+node_modules
+*.log
